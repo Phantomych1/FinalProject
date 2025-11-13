@@ -1,0 +1,587 @@
+/* === GLOBAL === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+/* === INSTANT THEME APPLY (no white flash) === */
+html, body {
+  background-color: #121212; /* базовый фон для тёмной темы */
+}
+
+body:not(.dark) {
+  background-color: #fff; /* базовый фон для светлой темы */
+}
+
+/* скрыть всё до применения темы */
+html {
+  visibility: hidden;
+}
+
+html.ready {
+  visibility: visible;
+  transition: background 0.3s, color 0.3s;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  color: #222;
+  background: #fff;
+  line-height: 1.6;
+  position: relative;
+  padding-top: 85px; /* чтобы контент не прятался под хедером */
+}
+
+/* === HEADER === */
+.hdr {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  border-bottom: 1px solid #e5e5e5;
+  z-index: 1000;
+}
+
+.hdr .box {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 25px;
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #007bff;
+  text-decoration: none;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.7rem 0;
+}
+
+.navbar-nav {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+
+.navbar-nav .link {
+  position: relative;
+  color: #333;
+  font-weight: 500;
+  margin-left: 25px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.navbar-nav .link.actv::after,
+.navbar-nav .link:hover::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #007bff;
+  border-radius: 1px;
+  transition: 0.2s;
+}
+
+.navbar-nav .link.actv,
+.navbar-nav .link:hover {
+  color: #007bff;
+}
+
+.btn.main {
+  background-color: #007bff;
+  color: #fff !important;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 12px;
+  margin-left: 20px;
+  transition: 0.2s;
+}
+
+.btn.main:hover {
+  background-color: #0056b3;
+}
+
+/* приравниваем контейнеры Bootstrap и .box */
+.container {
+  padding-left: 25px !important;
+  padding-right: 25px !important;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* чтобы визуально всё совпадало по центровке */
+.hdr .box,
+.container {
+  box-sizing: border-box;
+}
+
+/* адаптив */
+@media (max-width: 991px) {
+  .navbar-nav {
+    flex-direction: column;
+    margin-top: 10px;
+  }
+  .navbar-nav .link {
+    margin: 10px 0;
+  }
+}
+
+/* === HERO / TOP === */
+.top, .hero {
+  padding: 100px 0 60px;
+}
+
+.top .h1, .hero .title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.top .txt, .hero .txt {
+  color: #555;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* === HERO IMAGE / INDEX PAGE === */
+.mock {
+  border-radius: 25px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  max-width: 100%;
+  height: auto;
+}
+
+.mock:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+}
+
+
+/* === BLOCKS / FEATURES === */
+.sec, .features {
+  padding: 70px 0;
+  background: #f9f9f9;
+}
+
+.sec .box,
+.faq .box,
+.con .box {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 25px;
+}
+
+.blk {
+  background: #fff;
+  border-radius: 20px;
+  padding: 25px 20px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  transition: all 0.25s ease;
+  opacity: 0;
+  transform: translateY(30px);
+  margin: 10px;
+}
+
+.blk .icon {
+  font-size: 2.3rem;
+  color: #007bff;
+  margin-bottom: 15px;
+}
+
+.blk:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.1);
+}
+
+/* === FAQ (Help page) === */
+.faq {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: left;
+  padding: 60px 0;
+}
+
+.ask {
+  background: #fff;
+  border-radius: 20px;
+  padding: 15px 20px;
+  margin: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+  transition: all 0.2s ease;
+}
+
+.ask:hover {
+  background: #f5f9ff;
+  color: #007bff;
+}
+
+.ans {
+  background: #f9f9f9;
+  border-radius: 0 0 20px 20px;
+  padding: 15px 20px;
+  margin: -8px 10px 15px;
+  display: none;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  color: #444;
+}
+
+/* === CONTACT PAGE === */
+.con {
+  padding: 60px 0;
+  background: #f9f9f9;
+}
+
+.con .card {
+  max-width: 500px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  padding: 30px;
+}
+
+.form .grp {
+  margin-bottom: 15px;
+}
+
+.inp,
+.area {
+  width: 100%;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 1rem;
+  outline: none;
+  transition: 0.2s;
+}
+
+.inp:focus,
+.area:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0,123,255,0.1);
+}
+
+.area {
+  height: 120px;
+  resize: none;
+}
+
+.err {
+  display: none;
+  font-size: 0.85rem;
+  color: #d9534f;
+  margin-top: 5px;
+}
+
+.msg.ok {
+  display: none;
+  margin-top: 10px;
+  color: #28a745;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* === FOOTER === */
+.ftr {
+  background: #fff;
+  padding: 40px 0;
+  border-top: 1px solid #eee;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.4s ease;
+}
+
+.copy {
+  color: #666;
+  margin-bottom: 10px;
+}
+
+.soc .icon {
+  color: #007bff;
+  margin: 0 8px;
+  font-size: 1.3rem;
+  transition: 0.2s;
+}
+
+.soc .icon:hover {
+  color: #0056b3;
+}
+
+/* === ANIMATION CLASSES === */
+.visible {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+/* === FIX FOR ABSOLUTE HEADER === */
+.top {
+  padding-top: 120px; /* контент не прячется за хедером */
+}
+
+/* === ADAPTIVE === */
+@media (max-width: 768px) {
+  .box {
+    padding: 0 15px;
+  }
+  .sec {
+    padding: 50px 0;
+  }
+  .blk,
+  .ask,
+  .card {
+    margin: 10px 0;
+  }
+}
+
+
+
+/* === DARK THEME (Unified) === */
+body {
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+body.dark {
+  background: #121212;
+  color: #e5e5e5;
+}
+
+/* Header & Navbar */
+body.dark .hdr {
+  background: #1b1b1b;
+  border-bottom: 1px solid #2b2b2b;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+body.dark .logo,
+body.dark .navbar-nav .link {
+  color: #e5e5e5;
+  transition: color 0.3s ease;
+}
+
+body.dark .navbar-nav .link.actv,
+body.dark .navbar-nav .link:hover {
+  color: #5ca0d3;
+}
+
+body.dark .btn.main {
+  background-color: #5ca0d3;
+  color: #fff !important;
+}
+
+body.dark .btn.main:hover {
+  background-color: #3e7fa7;
+}
+
+body.dark .btn.toggle {
+  color: #e5e5e5;
+}
+
+body.dark .btn.toggle:hover {
+  color: #5ca0d3;
+}
+
+/* Sections and general containers */
+body.dark .sec,
+body.dark .hero,
+body.dark .top,
+body.dark .faq,
+body.dark .con {
+  background: #181818;
+  color: #e5e5e5;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* Feature blocks / cards / faq items */
+body.dark .blk,
+body.dark .ask,
+body.dark .card,
+body.dark .ans {
+  background: #1f1f1f;
+  border-radius: 18px;
+  color: #eaeaea;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+  transition: background 0.4s ease, box-shadow 0.4s ease, color 0.4s ease;
+}
+
+body.dark .blk:hover,
+body.dark .ask:hover,
+body.dark .card:hover {
+  box-shadow: 0 10px 25px rgba(0,0,0,0.8);
+}
+
+/* Icons and accents */
+body.dark .icon,
+body.dark .soc .icon {
+  color: #5ca0d3;
+}
+
+body.dark .soc .icon:hover {
+  color: #7cbdf1;
+}
+
+/* Footer */
+body.dark .ftr {
+  background: #1b1b1b;
+  border-top: 1px solid #2c2c2c;
+  color: #e5e5e5;
+}
+
+/* Input fields and textarea */
+body.dark .inp,
+body.dark .area {
+  background: #222;
+  color: #e5e5e5;
+  border: 1px solid #444;
+}
+
+body.dark .inp:focus,
+body.dark .area:focus {
+  border-color: #5ca0d3;
+  box-shadow: 0 0 0 2px rgba(92, 160, 211, 0.2);
+}
+
+/* Smooth transitions for all affected elements */
+.hdr, .sec, .blk, .ask, .card, .hero, .ftr, .inp, .area {
+  transition: background 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
+}
+/* === FIX WHITE STRIP BEHIND FEATURES === */
+body.dark .features,
+body.dark .wrap,
+body.dark .container {
+  background: #181818 !important;
+}
+
+
+/* === Quote widget === */
+.quote-widget {
+  max-width: 820px;
+  margin: 30px auto;
+  padding: 25px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #ffffff 0%, #f6f9ff 100%);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.quote-widget .quote {
+  font-size: 1.2rem;
+  color: #1b1b1b;
+  margin: 20px 0;
+  line-height: 1.8;
+}
+
+.quote-widget .quote-text {
+  margin: 0 0 15px 0;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.quote-widget .quote-author {
+  font-size: 0.95rem;
+  color: #555;
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+.quote-widget .quote-loading {
+  color: #666;
+  font-weight: 600;
+  padding: 20px;
+}
+
+.quote-widget .quote-error {
+  color: #d9534f;
+  margin-top: 8px;
+  font-size: 0.9rem;
+}
+
+.quote-widget .quote-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.quote-widget .btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.9rem;
+}
+
+.quote-widget .btn.second {
+  background: #e9ecef;
+  color: #333;
+}
+
+.quote-widget .btn.second:hover {
+  background: #dee2e6;
+  transform: translateY(-2px);
+}
+
+.quote-widget .btn.main {
+  background: #007bff;
+  color: #fff;
+}
+
+.quote-widget .btn.main:hover {
+  background: #0056b3;
+  transform: translateY(-2px);
+}
+
+.quote-widget .btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* dark theme overrides */
+body.dark .quote-widget {
+  background: linear-gradient(180deg, #1f1f1f 0%, #1a1a1a 100%);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+body.dark .quote-widget .quote-text {
+  color: #e8e8e8;
+}
+
+body.dark .quote-widget .quote-author {
+  color: #bdbdbd;
+}
+
+body.dark .quote-widget .quote-loading {
+  color: #a8a8a8;
+}
+
+body.dark .quote-widget .btn.second {
+  background: #2a2a2a;
+  color: #e5e5e5;
+}
+
+body.dark .quote-widget .btn.second:hover {
+  background: #3a3a3a;
+}
+
+body.dark .quote-widget .btn.main {
+  background: #5ca0d3;
+}
+
+body.dark .quote-widget .btn.main:hover {
+  background: #3e7fa7;
+}
